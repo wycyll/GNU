@@ -1,0 +1,2 @@
+timestamp_utc,label,path_loss_db,dl_noise_voltage,ul_noise_voltage,dl_delay_samples,ul_delay_samples,dl_cfo_hz,ul_cfo_hz,ping_ok,ping_loss_pct,ping_rtt_avg_ms,ping_note,random_access_complete,rrc_connected,pdu_success,ue_ip,snr_count,snr_avg,snr_min,snr_max,crc_total,crc_bad,gnb_has_rnti,gnb_sinr_count,gnb_sinr_avg,gnb_sinr_min,gnb_sinr_max,gnb_error_count,gnb_warn_count
+2026-05-13T07:34:54+00:00,continue-status,0.0,0.0,0.0,0,0,0.0,0.0,False,,,sudo: a password is required,True,True,True,10.45.1.2,33,69.5939393939394,66.7,69.7,32,0,True,3869,11.223158438873094,-22.3,15.8,1,0

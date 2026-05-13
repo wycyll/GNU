@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Run a Phase 1 sample-delay sweep through the broker control file."""
+
+import argparse
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+def parse_values(values):
+    parsed = []
+    for value in values:
+        for part in value.split(","):
+            part = part.strip()
+            if part:
+                parsed.append(int(part))
+    return parsed
+
+
+def file_size(path):
+    try:
+        return Path(path).stat().st_size
+    except FileNotFoundError:
+        return 0
+
+
+def write_control_file(path, path_loss_db, delay_samples, direction):
+    lines = [
+        f"ue1_path_loss_db={path_loss_db:g}",
+        "ue1_dl_noise_voltage=0",
+        "ue1_ul_noise_voltage=0",
+        "ue1_dl_cfo_hz=0",
+        "ue1_ul_cfo_hz=0",
+    ]
+    if direction == "both":
+        lines.append(f"ue1_delay_samples={delay_samples}")
+    elif direction == "dl":
+        lines.append(f"ue1_dl_delay_samples={delay_samples}")
+        lines.append("ue1_ul_delay_samples=0")
+    elif direction == "ul":
+        lines.append("ue1_dl_delay_samples=0")
+        lines.append(f"ue1_ul_delay_samples={delay_samples}")
+    path.write_text("\n".join(lines) + "\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run sample-delay sweep and collect Phase 1 metrics.")
+    parser.add_argument("--delay-samples", nargs="+", default=["0", "16", "64", "256", "1024"])
+    parser.add_argument("--path-loss-db", type=float, default=0.0)
+    parser.add_argument("--direction", choices=("both", "dl", "ul"), default="dl")
+    parser.add_argument("--control-file", default="phase1_results/broker_control.txt")
+    parser.add_argument("--output", default="phase1_results/delay_sweep_clean.csv")
+    parser.add_argument("--settle-seconds", type=float, default=2.0)
+    parser.add_argument("--label-prefix", default="delay")
+    parser.add_argument("--collector", default="./phase1_collect_metrics.py")
+    parser.add_argument("--ue-log", default="/tmp/ue1.log")
+    parser.add_argument("--gnb-log", default="/tmp/gnb.log")
+    args = parser.parse_args()
+
+    delay_values = parse_values(args.delay_samples)
+    control_file = Path(args.control_file)
+    control_file.parent.mkdir(parents=True, exist_ok=True)
+
+    for delay_samples in delay_values:
+        write_control_file(control_file, args.path_loss_db, delay_samples, args.direction)
+        print(f"set UE1 {args.direction} delay to {delay_samples} samples", flush=True)
+        time.sleep(args.settle_seconds)
+        ue_log_start_byte = file_size(args.ue_log)
+        gnb_log_start_byte = file_size(args.gnb_log)
+
+        dl_delay_samples = delay_samples if args.direction in ("both", "dl") else 0
+        ul_delay_samples = delay_samples if args.direction in ("both", "ul") else 0
+
+        cmd = [
+            args.collector,
+            "--label",
+            f"{args.label_prefix}-{args.direction}-{delay_samples}samples",
+            "--path-loss-db",
+            f"{args.path_loss_db:g}",
+            "--output",
+            args.output,
+            "--ue-log-start-byte",
+            str(ue_log_start_byte),
+            "--gnb-log-start-byte",
+            str(gnb_log_start_byte),
+            "--dl-noise-voltage",
+            "0",
+            "--ul-noise-voltage",
+            "0",
+            "--dl-delay-samples",
+            str(dl_delay_samples),
+            "--ul-delay-samples",
+            str(ul_delay_samples),
+            "--dl-cfo-hz",
+            "0",
+            "--ul-cfo-hz",
+            "0",
+        ]
+        subprocess.run(cmd, check=True)
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

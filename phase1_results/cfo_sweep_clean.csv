@@ -1,0 +1,5 @@
+timestamp_utc,label,path_loss_db,dl_noise_voltage,ul_noise_voltage,dl_delay_samples,ul_delay_samples,dl_cfo_hz,ul_cfo_hz,ping_ok,ping_loss_pct,ping_rtt_avg_ms,ping_note,random_access_complete,rrc_connected,pdu_success,ue_ip,snr_count,snr_avg,snr_min,snr_max,crc_total,crc_bad,gnb_has_rnti,gnb_sinr_count,gnb_sinr_avg,gnb_sinr_min,gnb_sinr_max,gnb_error_count,gnb_warn_count
+2026-05-13T07:41:47+00:00,cfo-dl-dl-0hz,0.0,0.0,0.0,0,0,0.0,0.0,True,0.0,71.008,,True,True,True,10.45.1.2,5,69.7,69.7,69.7,5,0,True,73,10.332876712328767,4.6,11.3,0,0
+2026-05-13T07:41:51+00:00,cfo-dl-dl-50hz,0.0,0.0,0.0,0,0,50.0,0.0,True,0.0,61.468,,True,True,True,10.45.1.2,4,69.7,69.7,69.7,4,0,True,62,10.262903225806452,4.6,11.3,0,0
+2026-05-13T07:41:55+00:00,cfo-dl-dl-100hz,0.0,0.0,0.0,0,0,100.0,0.0,True,0.0,51.848,,True,True,True,10.45.1.2,6,69.7,69.7,69.7,6,0,True,67,10.161194029850748,4.6,11.3,0,0
+2026-05-13T07:42:16+00:00,cfo-dl-dl-250hz,0.0,0.0,0.0,0,0,250.0,0.0,True,0.0,63.908,,True,True,True,10.45.1.2,4,69.7,69.7,69.7,5,0,True,67,10.161194029850748,4.6,11.3,0,0

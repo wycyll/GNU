@@ -1,0 +1,7 @@
+timestamp_utc,label,path_loss_db,ping_ok,ping_loss_pct,ping_rtt_avg_ms,ping_note,random_access_complete,rrc_connected,pdu_success,ue_ip,snr_count,snr_avg,snr_min,snr_max,crc_total,crc_bad,gnb_has_rnti,gnb_sinr_count,gnb_sinr_avg,gnb_sinr_min,gnb_sinr_max,gnb_error_count,gnb_warn_count
+2026-05-12T18:07:41+00:00,baseline-0db,0.0,False,,,sudo: a password is required,False,False,False,,0,,,,0,0,True,,,,,0,0
+2026-05-12T18:08:29+00:00,baseline-0db-rerun,0.0,True,0.0,41.147,,True,False,True,10.45.1.2,0,,,,0,0,True,,,,,0,0
+2026-05-12T18:10:49+00:00,sweep-0db,0.0,False,100.0,,"3 packets transmitted, 0 received, 100% packet loss, time 2016ms",True,True,True,10.45.1.2,6,69.7,69.7,69.7,6,0,True,9932,11.290757148610552,4.6,11.3,0,0
+2026-05-12T18:10:55+00:00,sweep-10db,10.0,False,100.0,,"3 packets transmitted, 0 received, 100% packet loss, time 2052ms",True,True,True,10.45.1.2,6,69.7,69.7,69.7,6,0,True,9932,11.290757148610552,4.6,11.3,0,0
+2026-05-12T18:11:01+00:00,sweep-20db,20.0,False,100.0,,"3 packets transmitted, 0 received, 100% packet loss, time 2071ms",True,True,True,10.45.1.2,6,69.7,69.7,69.7,6,0,True,9906,11.290732889158086,4.6,11.3,0,0
+2026-05-12T18:11:08+00:00,sweep-30db,30.0,False,100.0,,"3 packets transmitted, 0 received, 100% packet loss, time 2064ms",True,True,True,10.45.1.2,6,69.7,69.7,69.7,6,0,True,9906,11.290732889158086,4.6,11.3,0,0

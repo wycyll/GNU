@@ -1,0 +1,7 @@
+timestamp_utc,label,path_loss_db,ping_ok,ping_loss_pct,ping_rtt_avg_ms,ping_note,random_access_complete,rrc_connected,pdu_success,ue_ip,snr_count,snr_avg,snr_min,snr_max,crc_total,crc_bad,gnb_has_rnti,gnb_sinr_count,gnb_sinr_avg,gnb_sinr_min,gnb_sinr_max,gnb_error_count,gnb_warn_count
+2026-05-12T18:17:05+00:00,awgn-dl-0,0.0,True,0.0,56.658,,True,True,True,10.45.1.2,25,71.424,66.7,118.8,24,0,True,620,11.097903225806453,2.9,15.8,1,0
+2026-05-12T18:17:10+00:00,awgn-dl-0.001,0.0,True,0.0,59.291,,True,True,True,10.45.1.2,30,68.76333333333334,51.4,118.8,29,0,True,737,11.01112618724559,2.9,15.8,1,0
+2026-05-12T18:17:14+00:00,awgn-dl-0.003,0.0,True,0.0,69.619,,True,True,True,10.45.1.2,37,64.32702702702703,41.1,118.8,36,0,True,851,10.951821386603996,2.9,15.8,1,0
+2026-05-12T18:17:18+00:00,awgn-dl-0.01,0.0,True,0.0,57.958,,True,True,True,10.45.1.2,42,60.69761904761905,31.0,118.8,41,0,True,970,10.897216494845361,2.9,15.8,1,0
+2026-05-12T18:17:23+00:00,awgn-dl-0.03,0.0,True,0.0,69.109,,True,True,True,10.45.1.2,55,52.14363636363637,21.8,118.8,54,6,True,1092,10.847252747252748,2.9,15.8,1,0
+2026-05-12T18:17:27+00:00,awgn-dl-0.1,0.0,True,0.0,97.86,,True,True,True,10.45.1.2,70,43.705714285714286,10.0,118.8,69,16,True,1225,10.78391836734694,2.9,15.8,1,0

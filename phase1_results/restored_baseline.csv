@@ -1,0 +1,2 @@
+timestamp_utc,label,path_loss_db,dl_noise_voltage,ul_noise_voltage,ping_ok,ping_loss_pct,ping_rtt_avg_ms,ping_note,random_access_complete,rrc_connected,pdu_success,ue_ip,snr_count,snr_avg,snr_min,snr_max,crc_total,crc_bad,gnb_has_rnti,gnb_sinr_count,gnb_sinr_avg,gnb_sinr_min,gnb_sinr_max,gnb_error_count,gnb_warn_count
+2026-05-12T18:25:45+00:00,restored-0db,0.0,0.0,0.0,True,0.0,61.025,,True,True,True,10.45.1.2,28,69.07142857142857,58.1,69.7,27,0,True,630,11.044920634920635,-22.5,15.8,1,0

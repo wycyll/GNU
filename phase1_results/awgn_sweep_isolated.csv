@@ -1,0 +1,7 @@
+timestamp_utc,label,path_loss_db,dl_noise_voltage,ul_noise_voltage,ping_ok,ping_loss_pct,ping_rtt_avg_ms,ping_note,random_access_complete,rrc_connected,pdu_success,ue_ip,snr_count,snr_avg,snr_min,snr_max,crc_total,crc_bad,gnb_has_rnti,gnb_sinr_count,gnb_sinr_avg,gnb_sinr_min,gnb_sinr_max,gnb_error_count,gnb_warn_count
+2026-05-12T18:18:52+00:00,awgn-isolated-dl-0,0.0,0.0,0.0,True,0.0,65.378,,True,True,True,10.45.1.2,4,69.7,69.7,69.7,4,0,True,75,10.442666666666668,4.6,11.3,0,0
+2026-05-12T18:18:56+00:00,awgn-isolated-dl-0.01,0.0,0.01,0.0,True,0.0,53.859,,True,True,True,10.45.1.2,5,31.5,30.6,32.1,5,0,True,75,10.482666666666667,4.6,11.4,0,0
+2026-05-12T18:19:00+00:00,awgn-isolated-dl-0.03,0.0,0.03,0.0,True,0.0,74.481,,True,True,True,10.45.1.2,12,22.566666666666666,21.5,24.2,12,6,True,84,10.336904761904762,4.7,11.5,0,0
+2026-05-12T18:19:04+00:00,awgn-isolated-dl-0.1,0.0,0.1,0.0,True,0.0,104.221,,True,True,True,10.45.1.2,16,12.33125,10.1,14.5,16,12,True,86,9.981395348837209,4.8,11.6,0,0
+2026-05-12T18:19:08+00:00,awgn-isolated-dl-0.2,0.0,0.2,0.0,False,100.0,,"3 packets transmitted, 0 received, 100% packet loss, time 2062ms",True,True,True,10.45.1.2,48,5.816666666666666,2.7,8.8,48,48,True,116,4.994827586206896,-27.8,11.6,0,0
+2026-05-12T18:19:14+00:00,awgn-isolated-dl-0.3,0.0,0.3,0.0,False,100.0,,"3 packets transmitted, 0 received, 100% packet loss, time 2071ms",True,True,True,10.45.1.2,0,,,,0,0,True,0,,,,0,0

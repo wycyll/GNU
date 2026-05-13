@@ -1,0 +1,12 @@
+iq_capture=0
+iq_capture_dir=phase1_results/iq_capture
+iq_capture_duration_seconds=0.05
+iq_capture_prefix=baseline-0db
+iq_capture_streams=ue1_dl_impair,ue1_ul_impair
+ue1_dl_cfo_hz=0
+ue1_dl_delay_samples=0
+ue1_dl_noise_voltage=0
+ue1_path_loss_db=0
+ue1_ul_cfo_hz=0
+ue1_ul_delay_samples=0
+ue1_ul_noise_voltage=0

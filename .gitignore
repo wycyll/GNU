@@ -1,0 +1,16 @@
+# Nested repositories are managed separately.
+srsRAN_4G/
+srsRAN_Project/
+
+# Python cache/output.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Large raw IQ captures. Keep the manifest CSV instead.
+phase1_results/iq_capture/
+*.cfile
+
+# Common build artifacts.
+build/
+cmake-build-*/

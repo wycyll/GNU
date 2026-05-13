@@ -1,0 +1,2 @@
+timestamp_utc,label,path_loss_db,dl_noise_voltage,ul_noise_voltage,dl_delay_samples,ul_delay_samples,dl_cfo_hz,ul_cfo_hz,ping_ok,ping_loss_pct,ping_rtt_avg_ms,ping_note,random_access_complete,rrc_connected,pdu_success,ue_ip,snr_count,snr_avg,snr_min,snr_max,crc_total,crc_bad,gnb_has_rnti,gnb_sinr_count,gnb_sinr_avg,gnb_sinr_min,gnb_sinr_max,gnb_error_count,gnb_warn_count
+2026-05-13T07:58:55+00:00,post-iq-capture,0.0,0.0,0.0,0,0,0.0,0.0,True,0.0,78.077,,True,True,True,10.45.1.2,32,69.64687500000001,66.7,71.0,31,0,True,1949,11.159774243201642,2.9,15.8,1,0

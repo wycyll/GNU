@@ -1,0 +1,3 @@
+timestamp_utc,label,duration_seconds,streams,file,bytes
+2026-05-13T07:57:44+00:00,baseline-0db,0.05,"ue1_dl_impair,ue1_ul_impair",phase1_results/iq_capture/20260513T075743Z_baseline-0db_ue1_dl_impair.cfile,3702272
+2026-05-13T07:57:44+00:00,baseline-0db,0.05,"ue1_dl_impair,ue1_ul_impair",phase1_results/iq_capture/20260513T075743Z_baseline-0db_ue1_ul_impair.cfile,3588096
