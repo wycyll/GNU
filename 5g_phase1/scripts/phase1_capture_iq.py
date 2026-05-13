@@ -10,6 +10,10 @@ import time
 from pathlib import Path
 
 
+PHASE1_DIR = Path(__file__).resolve().parents[1]
+DEFAULT_RESULTS_DIR = PHASE1_DIR / "results"
+
+
 def read_control_file(path):
     values = {}
     path = Path(path)
@@ -55,9 +59,9 @@ def main():
     parser.add_argument("--label", default="manual")
     parser.add_argument("--duration-seconds", type=float, default=0.05)
     parser.add_argument("--streams", default="ue1_dl_impair,ue1_ul_impair")
-    parser.add_argument("--capture-dir", default="phase1_results/iq_capture")
-    parser.add_argument("--control-file", default="phase1_results/broker_control.txt")
-    parser.add_argument("--manifest", default="phase1_results/iq_capture_manifest.csv")
+    parser.add_argument("--capture-dir", default=str(DEFAULT_RESULTS_DIR / "iq_capture"))
+    parser.add_argument("--control-file", default=str(DEFAULT_RESULTS_DIR / "broker_control.txt"))
+    parser.add_argument("--manifest", default=str(DEFAULT_RESULTS_DIR / "iq_capture_manifest.csv"))
     parser.add_argument("--wait-seconds", type=float, default=None)
     args = parser.parse_args()
 

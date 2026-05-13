@@ -16,6 +16,9 @@ CRC_RE = re.compile(r"CRC=(?P<crc>OK|KO|NOK)")
 PING_LOSS_RE = re.compile(r"(?P<loss>\d+(?:\.\d+)?)% packet loss")
 PING_RTT_RE = re.compile(r"rtt min/avg/max/(?:mdev|stddev) = [\d.]+/(?P<avg>[\d.]+)/")
 
+PHASE1_DIR = Path(__file__).resolve().parents[1]
+DEFAULT_RESULTS_DIR = PHASE1_DIR / "results"
+
 
 def tail_lines(path, limit):
     try:
@@ -140,7 +143,7 @@ def main():
     parser.add_argument("--ping-target", default="10.45.1.1")
     parser.add_argument("--ping-count", type=int, default=3)
     parser.add_argument("--ping-timeout", type=int, default=2)
-    parser.add_argument("--output", default="phase1_results/path_loss_sweep.csv")
+    parser.add_argument("--output", default=str(DEFAULT_RESULTS_DIR / "path_loss_sweep.csv"))
     args = parser.parse_args()
 
     row = {

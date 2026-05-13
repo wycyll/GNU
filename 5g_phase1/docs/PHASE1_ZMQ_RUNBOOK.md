@@ -46,8 +46,8 @@ Start the UE1-only baseline:
 
 ```bash
 cd ~/USRP
-printf 'ue1_path_loss_db=0\nue1_noise_voltage=0\n' > phase1_results/broker_control.txt
-./phase1_zmq_broker_headless.py --ue-count 1 --ue1-path-loss-db 0 --samp-rate 23.04e6 --slow-down-ratio 1 --control-file phase1_results/broker_control.txt
+printf 'ue1_path_loss_db=0\nue1_noise_voltage=0\n' > 5g_phase1/results/broker_control.txt
+./5g_phase1/scripts/phase1_zmq_broker_headless.py --ue-count 1 --ue1-path-loss-db 0 --samp-rate 23.04e6 --slow-down-ratio 1 --control-file 5g_phase1/results/broker_control.txt
 ```
 
 The broker defaults now match the verified 20 MHz baseline: `--samp-rate 23.04e6 --slow-down-ratio 1`.
@@ -124,7 +124,7 @@ Path-loss sweep helper:
 ```bash
 cd ~/USRP
 sudo -v
-./phase1_run_path_loss_sweep.py --losses 0 5 10 15 20 25 30 --output phase1_results/path_loss_sweep_clean.csv --label-prefix clean-sweep
+./5g_phase1/scripts/phase1_run_path_loss_sweep.py --losses 0 5 10 15 20 25 30 --output 5g_phase1/results/path_loss_sweep_clean.csv --label-prefix clean-sweep
 ```
 
 Observed on the pure-gain broker path: `0..30 dB` stayed attached and pingable with 0% packet loss. UE-reported SNR did not fall meaningfully because the experiment only scales signal amplitude without adding noise.
@@ -134,8 +134,8 @@ DL AWGN sweep helper:
 ```bash
 cd ~/USRP
 sudo -v
-./phase1_run_awgn_sweep.py --direction dl --noise-voltages 0 0.01 0.03 0.1 0.2 0.3 --output phase1_results/awgn_sweep_isolated.csv --label-prefix awgn-isolated
-printf 'ue1_path_loss_db=0\nue1_noise_voltage=0\n' > phase1_results/broker_control.txt
+./5g_phase1/scripts/phase1_run_awgn_sweep.py --direction dl --noise-voltages 0 0.01 0.03 0.1 0.2 0.3 --output 5g_phase1/results/awgn_sweep_isolated.csv --label-prefix awgn-isolated
+printf 'ue1_path_loss_db=0\nue1_noise_voltage=0\n' > 5g_phase1/results/broker_control.txt
 ```
 
 Observed isolated DL AWGN behavior:
@@ -154,7 +154,7 @@ DL sample-delay sweep helper:
 ```bash
 cd ~/USRP
 sudo -v
-./phase1_run_delay_sweep.py --direction dl --delay-samples 0 16 64 256 1024 --output phase1_results/delay_sweep_clean.csv --label-prefix delay
+./5g_phase1/scripts/phase1_run_delay_sweep.py --direction dl --delay-samples 0 16 64 256 1024 --output 5g_phase1/results/delay_sweep_clean.csv --label-prefix delay
 ```
 
 DL CFO sweep helper:
@@ -162,7 +162,7 @@ DL CFO sweep helper:
 ```bash
 cd ~/USRP
 sudo -v
-./phase1_run_cfo_sweep.py --direction dl --cfo-hz 0 50 100 250 --output phase1_results/cfo_sweep_clean.csv --label-prefix cfo-dl
+./5g_phase1/scripts/phase1_run_cfo_sweep.py --direction dl --cfo-hz 0 50 100 250 --output 5g_phase1/results/cfo_sweep_clean.csv --label-prefix cfo-dl
 ```
 
 Observed DL sample-delay behavior:
@@ -190,7 +190,7 @@ Short IQ capture helper:
 
 ```bash
 cd ~/USRP
-./phase1_capture_iq.py --label baseline-0db --duration-seconds 0.05 --streams ue1_dl_impair,ue1_ul_impair --capture-dir phase1_results/iq_capture --manifest phase1_results/iq_capture_manifest.csv
+./5g_phase1/scripts/phase1_capture_iq.py --label baseline-0db --duration-seconds 0.05 --streams ue1_dl_impair,ue1_ul_impair --capture-dir 5g_phase1/results/iq_capture --manifest 5g_phase1/results/iq_capture_manifest.csv
 ```
 
 Supported stream names are `ue1_dl_raw`, `ue1_dl_impair`, `ue1_ul_raw`, and `ue1_ul_impair` for UE1. The aliases `dl_raw`, `dl_impair`, `ul_raw`, and `ul_impair` select matching streams across active UEs. IQ files are complex64 GNU Radio `.cfile` streams. Keep captures short: at 23.04 Msps, one complex64 stream is about 184 MB/s.
@@ -199,8 +199,8 @@ Verified baseline IQ capture:
 
 | Stream | File | Size |
 | --- | --- | --- |
-| `ue1_dl_impair` | `phase1_results/iq_capture/20260513T075743Z_baseline-0db_ue1_dl_impair.cfile` | `3702272` bytes |
-| `ue1_ul_impair` | `phase1_results/iq_capture/20260513T075743Z_baseline-0db_ue1_ul_impair.cfile` | `3588096` bytes |
+| `ue1_dl_impair` | `5g_phase1/results/iq_capture/20260513T075743Z_baseline-0db_ue1_dl_impair.cfile` | `3702272` bytes |
+| `ue1_ul_impair` | `5g_phase1/results/iq_capture/20260513T075743Z_baseline-0db_ue1_ul_impair.cfile` | `3588096` bytes |
 
 After high-noise RLF or large-delay RRC release, restore a clean baseline by setting all control-file impairments to zero, stopping UE/gNB/broker, deleting `ue1`, then starting gNB -> broker -> UE:
 
@@ -208,7 +208,7 @@ After high-noise RLF or large-delay RRC release, restore a clean baseline by set
 sudo ip netns delete ue1 2>/dev/null || true
 ```
 
-Restored baseline check from `phase1_results/restored_baseline.csv`: PDU success, `10.45.1.2`, ping to `10.45.1.1` at 0% loss, UE SNR avg around `69 dB`.
+Restored baseline check from `5g_phase1/results/restored_baseline.csv`: PDU success, `10.45.1.2`, ping to `10.45.1.1` at 0% loss, UE SNR avg around `69 dB`.
 
 ## Next Extensions
 

@@ -8,6 +8,11 @@ import time
 from pathlib import Path
 
 
+PHASE1_DIR = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_RESULTS_DIR = PHASE1_DIR / "results"
+
+
 def parse_losses(values):
     losses = []
     for value in values:
@@ -32,11 +37,11 @@ def file_size(path):
 def main():
     parser = argparse.ArgumentParser(description="Run path-loss sweep and collect Phase 1 metrics.")
     parser.add_argument("--losses", nargs="+", default=["0", "10", "20", "30"])
-    parser.add_argument("--control-file", default="phase1_results/broker_control.txt")
-    parser.add_argument("--output", default="phase1_results/path_loss_sweep_clean.csv")
+    parser.add_argument("--control-file", default=str(DEFAULT_RESULTS_DIR / "broker_control.txt"))
+    parser.add_argument("--output", default=str(DEFAULT_RESULTS_DIR / "path_loss_sweep_clean.csv"))
     parser.add_argument("--settle-seconds", type=float, default=2.0)
     parser.add_argument("--label-prefix", default="clean-sweep")
-    parser.add_argument("--collector", default="./phase1_collect_metrics.py")
+    parser.add_argument("--collector", default=str(SCRIPT_DIR / "phase1_collect_metrics.py"))
     parser.add_argument("--ue-log", default="/tmp/ue1.log")
     parser.add_argument("--gnb-log", default="/tmp/gnb.log")
     args = parser.parse_args()

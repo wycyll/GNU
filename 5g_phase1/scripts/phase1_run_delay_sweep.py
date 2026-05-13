@@ -8,6 +8,11 @@ import time
 from pathlib import Path
 
 
+PHASE1_DIR = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_RESULTS_DIR = PHASE1_DIR / "results"
+
+
 def parse_values(values):
     parsed = []
     for value in values:
@@ -49,11 +54,11 @@ def main():
     parser.add_argument("--delay-samples", nargs="+", default=["0", "16", "64", "256", "1024"])
     parser.add_argument("--path-loss-db", type=float, default=0.0)
     parser.add_argument("--direction", choices=("both", "dl", "ul"), default="dl")
-    parser.add_argument("--control-file", default="phase1_results/broker_control.txt")
-    parser.add_argument("--output", default="phase1_results/delay_sweep_clean.csv")
+    parser.add_argument("--control-file", default=str(DEFAULT_RESULTS_DIR / "broker_control.txt"))
+    parser.add_argument("--output", default=str(DEFAULT_RESULTS_DIR / "delay_sweep_clean.csv"))
     parser.add_argument("--settle-seconds", type=float, default=2.0)
     parser.add_argument("--label-prefix", default="delay")
-    parser.add_argument("--collector", default="./phase1_collect_metrics.py")
+    parser.add_argument("--collector", default=str(SCRIPT_DIR / "phase1_collect_metrics.py"))
     parser.add_argument("--ue-log", default="/tmp/ue1.log")
     parser.add_argument("--gnb-log", default="/tmp/gnb.log")
     args = parser.parse_args()

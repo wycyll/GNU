@@ -4,12 +4,12 @@
 
 - Architecture: Open5GS 5GC -> srsRAN Project gNB -> GNU Radio ZMQ broker -> srsUE.
 - Working profile: 20 MHz, 23.04 Msps, band 3, DL ARFCN 368500, SSB ARFCN 368410, CORESET0 index 12, UE 106 PRB.
-- Current control file: `phase1_results/broker_control.txt` with path loss, DL/UL AWGN, DL/UL delay, and DL/UL CFO all set to zero.
+- Current control file: `5g_phase1/results/broker_control.txt` with path loss, DL/UL AWGN, DL/UL delay, and DL/UL CFO all set to zero.
 - Restored baseline result: UE reattached, PDU session IP `10.45.1.2`, ping to `10.45.1.1` had 0% loss.
 
 ## Path-Loss Sweep
 
-Result file: `phase1_results/path_loss_sweep_clean.csv`.
+Result file: `5g_phase1/results/path_loss_sweep_clean.csv`.
 
 Clean sweep points: `0, 5, 10, 15, 20, 25, 30 dB`.
 
@@ -17,7 +17,7 @@ Observation: all points stayed attached, PDU-successful, and pingable with 0% pa
 
 ## DL AWGN Sweep
 
-Result file: `phase1_results/awgn_sweep_isolated.csv`.
+Result file: `5g_phase1/results/awgn_sweep_isolated.csv`.
 
 | DL noise voltage | UE SNR avg | CRC bad | Ping result |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Large DL sample delay can also trigger an RRC release. In the current profile, `
 
 ## DL Sample-Delay Sweep
 
-Result file: `phase1_results/delay_sweep_clean.csv`.
+Result file: `5g_phase1/results/delay_sweep_clean.csv`.
 
 | DL delay samples | UE SNR avg | gNB SINR avg | Ping result |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Takeaway: user-plane tolerance is somewhere between `64` and `256` DL delay samp
 
 ## DL CFO Sweep
 
-Result file: `phase1_results/cfo_sweep_clean.csv`.
+Result file: `5g_phase1/results/cfo_sweep_clean.csv`.
 
 | DL CFO | UE SNR avg | CRC bad | Ping result |
 | --- | --- | --- | --- |
@@ -65,14 +65,14 @@ Takeaway: DL CFO up to `250 Hz` did not affect attach, PDU, CRC, or ping in this
 
 ## IQ Capture
 
-Result manifest: `phase1_results/iq_capture_manifest.csv`.
+Result manifest: `5g_phase1/results/iq_capture_manifest.csv`.
 
 Baseline capture `baseline-0db` recorded 50 ms of impaired-side DL and UL IQ while the UE stayed attached and pingable:
 
 | Stream | File | Size |
 | --- | --- | --- |
-| `ue1_dl_impair` | `phase1_results/iq_capture/20260513T075743Z_baseline-0db_ue1_dl_impair.cfile` | `3702272` bytes |
-| `ue1_ul_impair` | `phase1_results/iq_capture/20260513T075743Z_baseline-0db_ue1_ul_impair.cfile` | `3588096` bytes |
+| `ue1_dl_impair` | `5g_phase1/results/iq_capture/20260513T075743Z_baseline-0db_ue1_dl_impair.cfile` | `3702272` bytes |
+| `ue1_ul_impair` | `5g_phase1/results/iq_capture/20260513T075743Z_baseline-0db_ue1_ul_impair.cfile` | `3588096` bytes |
 
 IQ files are GNU Radio complex64 `.cfile` streams.
 

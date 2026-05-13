@@ -16,6 +16,9 @@ from gnuradio import gr
 from gnuradio import zeromq
 
 
+PHASE1_DIR = Path(__file__).resolve().parents[1]
+DEFAULT_RESULTS_DIR = PHASE1_DIR / "results"
+
 DEFAULT_UE_PORTS = {
     1: {"rx": "tcp://127.0.0.1:2100", "tx": "tcp://127.0.0.1:2101"},
     2: {"rx": "tcp://127.0.0.1:2200", "tx": "tcp://127.0.0.1:2201"},
@@ -285,7 +288,7 @@ def build_parser():
     parser.add_argument("--runtime", type=float, default=0.0, help="Seconds to run. 0 means run until Ctrl-C.")
     parser.add_argument("--control-file", default="", help="Optional key=value file for runtime path-loss updates.")
     parser.add_argument("--control-poll-interval", type=float, default=0.5)
-    parser.add_argument("--iq-capture-dir", default="phase1_results/iq_capture")
+    parser.add_argument("--iq-capture-dir", default=str(DEFAULT_RESULTS_DIR / "iq_capture"))
     parser.add_argument("--iq-capture-duration-seconds", type=float, default=0.05)
     parser.add_argument("--iq-capture-max-seconds", type=float, default=0.25)
     parser.add_argument("--iq-capture-streams", default="all")

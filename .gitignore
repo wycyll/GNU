@@ -9,7 +9,14 @@ __pycache__/
 
 # Large raw IQ captures. Keep the manifest CSV instead.
 phase1_results/iq_capture/
+5g_phase1/results/iq_capture/
 *.cfile
+
+# Wi-Fi over USRP third-party sources and local install artifacts.
+wifi_usrp/src/gr-foo/
+wifi_usrp/src/gr-ieee802-11/
+wifi_usrp/install/
+wifi_usrp/results/
 
 # Common build artifacts.
 build/

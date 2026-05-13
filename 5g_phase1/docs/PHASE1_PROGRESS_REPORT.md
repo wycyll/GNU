@@ -49,7 +49,7 @@ Phase 1 目前已经从“能否 attach”推进到“稳定 baseline + 可控�
 - UE 获得 IP：`10.45.1.2`。
 - 最新验证中，UE 在 `ue1` netns 内 ping `10.45.1.1` 为 `0%` 丢包。
 
-最新状态验证文件：`phase1_results/post_iq_capture.csv`
+最新状态验证文件：`5g_phase1/results/post_iq_capture.csv`
 
 最新验证结果摘要：
 
@@ -229,13 +229,13 @@ UL: UE UL source -> gain -> delay -> CFO -> AWGN add -> gNB UL sink
 
 ### 6.5 runtime control file
 
-控制文件路径：`phase1_results/broker_control.txt`
+控制文件路径：`5g_phase1/results/broker_control.txt`
 
 当前 clean 状态：
 
 ```text
 iq_capture=0
-iq_capture_dir=phase1_results/iq_capture
+iq_capture_dir=5g_phase1/results/iq_capture
 iq_capture_duration_seconds=0.05
 iq_capture_prefix=baseline-0db
 iq_capture_streams=ue1_dl_impair,ue1_ul_impair
@@ -306,7 +306,7 @@ phase1_run_cfo_sweep.py
 
 这些脚本会：
 
-1. 写入 `phase1_results/broker_control.txt`。
+1. 写入 `5g_phase1/results/broker_control.txt`。
 2. 等待信道状态 settle。
 3. 记录 UE/gNB log 起始 byte offset。
 4. 调用 `phase1_collect_metrics.py`。
@@ -318,7 +318,7 @@ phase1_run_cfo_sweep.py
 
 已新增脚本：`phase1_capture_iq.py`
 
-IQ capture manifest：`phase1_results/iq_capture_manifest.csv`
+IQ capture manifest：`5g_phase1/results/iq_capture_manifest.csv`
 
 支持的 UE1 capture streams：
 
@@ -356,25 +356,25 @@ IQ 文件格式：GNU Radio complex64 `.cfile`
 | --- | --- |
 | `srsRAN_Project/build/apps/gnb/gnb_zmq.yaml` | 调整为稳定 20 MHz / 23.04 Msps ZMQ gNB baseline。 |
 | `srsRAN_4G/build/srsue/src/ue1_zmq.conf` | 调整为 23.04 Msps / band 3 / 106 PRB 的 srsUE ZMQ baseline。 |
-| `phase1_results/broker_control.txt` | runtime 信道控制文件。 |
+| `5g_phase1/results/broker_control.txt` | runtime 信道控制文件。 |
 
 ### 7.3 结果文件和数据文件
 
 | 路径 | 内容 |
 | --- | --- |
-| `phase1_results/path_loss_sweep_clean.csv` | clean path-loss sweep 结果。 |
-| `phase1_results/awgn_sweep_isolated.csv` | DL AWGN sensitivity 结果。 |
-| `phase1_results/delay_sweep_clean.csv` | DL sample-delay sweep 结果。 |
-| `phase1_results/cfo_sweep_clean.csv` | DL CFO sweep 结果。 |
-| `phase1_results/restored_baseline.csv` | 高噪声后恢复 baseline 的验证结果。 |
-| `phase1_results/updated_broker_baseline.csv` | delay/CFO broker 更新后的 baseline 验证。 |
-| `phase1_results/restored_after_delay.csv` | 大 delay 触发 release 后恢复 baseline 的验证结果。 |
-| `phase1_results/post_cfo_reset.csv` | CFO sweep 后清零恢复验证。 |
-| `phase1_results/capture_broker_baseline.csv` | capture-capable broker 启动后的 baseline 验证。 |
-| `phase1_results/post_iq_capture.csv` | IQ capture 后 baseline 验证。 |
-| `phase1_results/iq_capture_manifest.csv` | IQ capture 文件清单。 |
-| `phase1_results/iq_capture/20260513T075743Z_baseline-0db_ue1_dl_impair.cfile` | baseline DL impaired IQ capture。 |
-| `phase1_results/iq_capture/20260513T075743Z_baseline-0db_ue1_ul_impair.cfile` | baseline UL impaired IQ capture。 |
+| `5g_phase1/results/path_loss_sweep_clean.csv` | clean path-loss sweep 结果。 |
+| `5g_phase1/results/awgn_sweep_isolated.csv` | DL AWGN sensitivity 结果。 |
+| `5g_phase1/results/delay_sweep_clean.csv` | DL sample-delay sweep 结果。 |
+| `5g_phase1/results/cfo_sweep_clean.csv` | DL CFO sweep 结果。 |
+| `5g_phase1/results/restored_baseline.csv` | 高噪声后恢复 baseline 的验证结果。 |
+| `5g_phase1/results/updated_broker_baseline.csv` | delay/CFO broker 更新后的 baseline 验证。 |
+| `5g_phase1/results/restored_after_delay.csv` | 大 delay 触发 release 后恢复 baseline 的验证结果。 |
+| `5g_phase1/results/post_cfo_reset.csv` | CFO sweep 后清零恢复验证。 |
+| `5g_phase1/results/capture_broker_baseline.csv` | capture-capable broker 启动后的 baseline 验证。 |
+| `5g_phase1/results/post_iq_capture.csv` | IQ capture 后 baseline 验证。 |
+| `5g_phase1/results/iq_capture_manifest.csv` | IQ capture 文件清单。 |
+| `5g_phase1/results/iq_capture/20260513T075743Z_baseline-0db_ue1_dl_impair.cfile` | baseline DL impaired IQ capture。 |
+| `5g_phase1/results/iq_capture/20260513T075743Z_baseline-0db_ue1_ul_impair.cfile` | baseline UL impaired IQ capture。 |
 
 ## 8. 实验结果
 
@@ -384,7 +384,7 @@ IQ 文件格式：GNU Radio complex64 `.cfile`
 
 | 指标 | 数值 |
 | --- | --- |
-| 结果文件 | `phase1_results/post_iq_capture.csv` |
+| 结果文件 | `5g_phase1/results/post_iq_capture.csv` |
 | UE IP | `10.45.1.2` |
 | ping loss | `0%` |
 | ping RTT avg | `78.077 ms` |
@@ -394,7 +394,7 @@ IQ 文件格式：GNU Radio complex64 `.cfile`
 
 ### 8.2 path-loss sweep
 
-结果文件：`phase1_results/path_loss_sweep_clean.csv`
+结果文件：`5g_phase1/results/path_loss_sweep_clean.csv`
 
 测试点：`0, 5, 10, 15, 20, 25, 30 dB`
 
@@ -409,7 +409,7 @@ IQ 文件格式：GNU Radio complex64 `.cfile`
 
 ### 8.3 DL AWGN sweep
 
-结果文件：`phase1_results/awgn_sweep_isolated.csv`
+结果文件：`5g_phase1/results/awgn_sweep_isolated.csv`
 
 | DL noise voltage | UE SNR avg | CRC bad | ping |
 | --- | --- | --- | --- |
@@ -424,7 +424,7 @@ IQ 文件格式：GNU Radio complex64 `.cfile`
 
 ### 8.4 DL sample-delay sweep
 
-结果文件：`phase1_results/delay_sweep_clean.csv`
+结果文件：`5g_phase1/results/delay_sweep_clean.csv`
 
 | DL delay samples | UE SNR avg | gNB SINR avg | ping |
 | --- | --- | --- | --- |
@@ -438,7 +438,7 @@ IQ 文件格式：GNU Radio complex64 `.cfile`
 
 ### 8.5 DL CFO sweep
 
-结果文件：`phase1_results/cfo_sweep_clean.csv`
+结果文件：`5g_phase1/results/cfo_sweep_clean.csv`
 
 | DL CFO | UE SNR avg | CRC bad | ping |
 | --- | --- | --- | --- |
@@ -451,12 +451,12 @@ IQ 文件格式：GNU Radio complex64 `.cfile`
 
 ### 8.6 baseline IQ capture
 
-manifest：`phase1_results/iq_capture_manifest.csv`
+manifest：`5g_phase1/results/iq_capture_manifest.csv`
 
 | Stream | 路径 | 大小 |
 | --- | --- | --- |
-| `ue1_dl_impair` | `phase1_results/iq_capture/20260513T075743Z_baseline-0db_ue1_dl_impair.cfile` | `3702272` bytes |
-| `ue1_ul_impair` | `phase1_results/iq_capture/20260513T075743Z_baseline-0db_ue1_ul_impair.cfile` | `3588096` bytes |
+| `ue1_dl_impair` | `5g_phase1/results/iq_capture/20260513T075743Z_baseline-0db_ue1_dl_impair.cfile` | `3702272` bytes |
+| `ue1_ul_impair` | `5g_phase1/results/iq_capture/20260513T075743Z_baseline-0db_ue1_ul_impair.cfile` | `3588096` bytes |
 
 采集参数：
 
@@ -489,7 +489,7 @@ sudo ./gnb -c gnb_zmq.yaml
 
 ```bash
 cd /home/jenny/USRP
-./phase1_zmq_broker_headless.py --ue-count 1 --ue1-path-loss-db 0 --samp-rate 23.04e6 --slow-down-ratio 1 --control-file phase1_results/broker_control.txt
+./5g_phase1/scripts/phase1_zmq_broker_headless.py --ue-count 1 --ue1-path-loss-db 0 --samp-rate 23.04e6 --slow-down-ratio 1 --control-file 5g_phase1/results/broker_control.txt
 ```
 
 启动 UE：
@@ -504,21 +504,21 @@ baseline 验证：
 
 ```bash
 cd /home/jenny/USRP
-./phase1_collect_metrics.py --label baseline-check --path-loss-db 0 --dl-noise-voltage 0 --ul-noise-voltage 0 --dl-delay-samples 0 --ul-delay-samples 0 --dl-cfo-hz 0 --ul-cfo-hz 0 --output phase1_results/baseline_check.csv
+./5g_phase1/scripts/phase1_collect_metrics.py --label baseline-check --path-loss-db 0 --dl-noise-voltage 0 --ul-noise-voltage 0 --dl-delay-samples 0 --ul-delay-samples 0 --dl-cfo-hz 0 --ul-cfo-hz 0 --output 5g_phase1/results/baseline_check.csv
 ```
 
 触发短时 IQ capture：
 
 ```bash
 cd /home/jenny/USRP
-./phase1_capture_iq.py --label baseline-0db --duration-seconds 0.05 --streams ue1_dl_impair,ue1_ul_impair --capture-dir phase1_results/iq_capture --manifest phase1_results/iq_capture_manifest.csv
+./5g_phase1/scripts/phase1_capture_iq.py --label baseline-0db --duration-seconds 0.05 --streams ue1_dl_impair,ue1_ul_impair --capture-dir 5g_phase1/results/iq_capture --manifest 5g_phase1/results/iq_capture_manifest.csv
 ```
 
 ## 10. 恢复流程
 
 高 AWGN 或大 delay 可能导致 UE 进入 RLF / RRC Release。稳定恢复流程如下：
 
-1. 将 `phase1_results/broker_control.txt` 中所有信道损伤清零。
+1. 将 `5g_phase1/results/broker_control.txt` 中所有信道损伤清零。
 2. 停止 UE、gNB、broker。
 3. 重建 UE netns：
 
@@ -555,29 +555,31 @@ ping 10.45.1.1: 0% packet loss
 
 ## 12. Git / 工作区状态
 
-目前没有 commit，也没有 push。
+Phase 1 初始版本已经提交并推送到 GitHub。
 
 当前状态：
 
-- `/home/jenny/USRP` 顶层有多项 Phase 1 新文件和结果文件，仍是本地未跟踪文件。
+- 根仓库远端为 `git@github.com:wycyll/GNU.git`。
+- 初始提交为 `c688909 phase1`，已推送到 `origin/master`。
+- Phase 1 文件已整理到 `/home/jenny/USRP/5g_phase1/`。
 - `/home/jenny/USRP/srsRAN_Project` 和 `/home/jenny/USRP/srsRAN_4G` 之前已同步过，上游代码是最新状态。
 - 两个 srsRAN 子仓库内的 `build/` 是本地构建产物。
-- `phase1_results/` 中包含实验 CSV 和 IQ capture，提交前需要决定哪些结果文件要纳入版本管理。
+- `5g_phase1/results/` 中包含实验 CSV 和 IQ capture manifest；原始 `.cfile` IQ capture 保持本地忽略。
 
 重要本地文件：
 
 ```text
-PHASE1_PROGRESS_REPORT.md
-PHASE1_ZMQ_RUNBOOK.md
-PHASE1_EXPERIMENT_SUMMARY.md
-phase1_zmq_broker_headless.py
-phase1_collect_metrics.py
-phase1_run_path_loss_sweep.py
-phase1_run_awgn_sweep.py
-phase1_run_delay_sweep.py
-phase1_run_cfo_sweep.py
-phase1_capture_iq.py
-phase1_results/
+5g_phase1/docs/PHASE1_PROGRESS_REPORT.md
+5g_phase1/docs/PHASE1_ZMQ_RUNBOOK.md
+5g_phase1/docs/PHASE1_EXPERIMENT_SUMMARY.md
+5g_phase1/scripts/phase1_zmq_broker_headless.py
+5g_phase1/scripts/phase1_collect_metrics.py
+5g_phase1/scripts/phase1_run_path_loss_sweep.py
+5g_phase1/scripts/phase1_run_awgn_sweep.py
+5g_phase1/scripts/phase1_run_delay_sweep.py
+5g_phase1/scripts/phase1_run_cfo_sweep.py
+5g_phase1/scripts/phase1_capture_iq.py
+5g_phase1/results/
 ```
 
 ## 13. 下一步建议
